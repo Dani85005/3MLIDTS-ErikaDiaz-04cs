@@ -6,6 +6,7 @@ using System.Drawing;
 using System.IO; //libreria para manejar archivos 
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -16,6 +17,92 @@ namespace _3MLIDTS_ErikaDiaz_04cs
         public Form1()
         {
             InitializeComponent();
+            // agregra controladores de eneventos txtchanched a los campos
+            txtEdad.TextChanged += Validaredad;
+            txtEstatura.TextChanged += ValidarEstatura;
+            txtTelefono.Leave += ValidarTelefono;
+            txtNombre.TextChanged += ValidarNombre;
+            txtApellido.TextChanged += ValidarApellidos;
+        }
+        private void ValidarNombre(object sender, EventArgs e)
+        {
+
+            TextBox textBox = (TextBox)sender;
+            if (!EsTextoValido(textBox.Text))
+            {
+                MessageBox.Show("Porfavor, ingrese valores correctos para el nombre (solo letras y espacios)", "Error Nombre", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                textBox.Clear();
+            }
+
+        }
+        private bool EsTextoValido(string texto)
+        {
+            return Regex.IsMatch(texto, @"^[a-zA-Z\s]+$");
+        }
+
+        
+        private void ValidarApellidos(object sender, EventArgs e)
+        {
+            TextBox textBox = (TextBox)sender;
+            if (!EsTextoValido(textBox.Text))
+            {
+                MessageBox.Show("Por favor ingrese valores correctos");
+                textBox.Clear();
+            }
+
+        }
+
+        private bool EsEdadValida(string valor)
+        {
+            decimal resultado;
+            return decimal.TryParse(valor, out resultado);
+            //return false;
+
+        }
+
+        private void ValidarEstatura(object sender, EventArgs e)
+        {
+
+            TextBox textBox = (TextBox)sender;
+            if (!EsEstaturaValida(textBox.Text))
+            {
+                MessageBox.Show("Ingrese un valor decimal valido para estatura", "Error Estatura", MessageBoxButtons.YesNo, MessageBoxIcon.Error);
+                //textBox.Clear();
+            }
+
+        }
+
+        private bool EsEstaturaValida(string valor)
+        {
+            float resultado;
+            return float.TryParse(valor, out resultado);
+            //return false;
+
+        }
+        private void ValidarTelefono(object sender, EventArgs e)
+        {
+
+
+
+        }
+
+        private void Validaredad(object sender, EventArgs e)
+        {
+
+
+
+        }
+        private void btnBoton_Click(object sender, EventArgs e)
+        {
+
+            txtNombre.Clear();
+            txtApellido.Clear();
+            txtEstatura.Clear();
+            txtTelefono.Clear();
+            txtEdad.Clear();
+            rbtnMas.Checked = false;
+            rbtnFeme.Checked = false;
+            
         }
 
         private void groupBox1_Enter(object sender, EventArgs e)
